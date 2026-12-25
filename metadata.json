@@ -1,0 +1,13 @@
+{
+  "uuid": "smooth-bar@saifee.local",
+  "name": "Smooth Bar",
+  "description": "Floating glass taskbar inspired by fursonek/smooth with interruptible spring physics, wave-emerge auto-hide, hover magnification, hop/dip launch animations, live window previews, and smooth window open/close/minimize animations.",
+  "shell-version": [
+    "48",
+    "49",
+    "50",
+    "51"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.smooth-bar",
+  "version": 1
+}

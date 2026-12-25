@@ -1,0 +1,92 @@
+/* Smooth Bar — floating glass taskbar inspired by fursonek/smooth */
+
+.smooth-bar-island {
+    border-radius: 999px;
+    padding: 0;
+}
+
+.smooth-bar-slot,
+.smooth-bar-slot:hover,
+.smooth-bar-slot:active,
+.smooth-bar-slot:focus,
+.smooth-bar-slot:checked,
+.smooth-bar-slot:selected,
+.smooth-bar-slot:insensitive {
+    padding: 0;
+    margin: 0;
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    outline: none;
+    border-radius: 999px;
+}
+
+.smooth-bar-dot {
+    border-radius: 999px;
+}
+
+.smooth-bar-divider {
+    border-radius: 999px;
+}
+
+.smooth-bar-preview-popup {
+    border-radius: 18px;
+    padding: 0;
+}
+
+.smooth-bar-preview-card {
+    border-radius: 12px;
+    padding: 8px;
+    transition-duration: 110ms;
+}
+
+.smooth-bar-preview-title {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.smooth-bar-preview-close {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    padding: 0;
+    font-size: 12px;
+}
+
+.smooth-bar-preview-thumb-wrap {
+    border-radius: 9px;
+}
+
+.smooth-bar-tooltip {
+    border-radius: 10px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.smooth-bar-menu-box {
+    border-radius: 16px;
+    padding: 0;
+    min-width: 190px;
+}
+
+.smooth-bar-menu-item {
+    border-radius: 10px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    transition-duration: 90ms;
+}
+
+.smooth-bar-menu-sep {
+    height: 1px;
+    margin: 4px 8px;
+}
+
+.smooth-bar-menu-title {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px 3px 12px;
+}

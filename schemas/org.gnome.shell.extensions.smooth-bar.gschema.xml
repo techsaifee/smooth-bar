@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <enum id="org.gnome.shell.extensions.smooth-bar.edge">
+    <value nick="bottom" value="0"/>
+    <value nick="top" value="1"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.smooth-bar.autohide">
+    <value nick="never" value="0"/>
+    <value nick="intellihide" value="1"/>
+    <value nick="always" value="2"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.smooth-bar.motion-style">
+    <value nick="springy" value="0"/>
+    <value nick="calm" value="1"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.smooth-bar.motion-speed">
+    <value nick="relaxed" value="0"/>
+    <value nick="normal" value="1"/>
+    <value nick="snappy" value="2"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.smooth-bar.theme-mode">
+    <value nick="auto" value="0"/>
+    <value nick="dark" value="1"/>
+    <value nick="light" value="2"/>
+  </enum>
+
+  <schema id="org.gnome.shell.extensions.smooth-bar" path="/org/gnome/shell/extensions/smooth-bar/">
+    <key name="position" enum="org.gnome.shell.extensions.smooth-bar.edge">
+      <default>'bottom'</default>
+      <summary>Bar edge position</summary>
+    </key>
+    <key name="autohide" enum="org.gnome.shell.extensions.smooth-bar.autohide">
+      <default>'never'</default>
+      <summary>Auto-hide mode</summary>
+    </key>
+    <key name="motion-style" enum="org.gnome.shell.extensions.smooth-bar.motion-style">
+      <default>'springy'</default>
+      <summary>Animation style</summary>
+    </key>
+    <key name="motion-speed" enum="org.gnome.shell.extensions.smooth-bar.motion-speed">
+      <default>'normal'</default>
+      <summary>Animation speed</summary>
+    </key>
+    <key name="icon-size" type="i">
+      <range min="24" max="64"/>
+      <default>38</default>
+      <summary>App icon size in pixels</summary>
+    </key>
+    <key name="magnify" type="b">
+      <default>true</default>
+      <summary>Magnify icons under the pointer</summary>
+    </key>
+    <key name="hover-bounce" type="b">
+      <default>true</default>
+      <summary>Enable bouncy spring effect when sliding across icons</summary>
+    </key>
+    <key name="scroll-switch-workspace" type="b">
+      <default>true</default>
+      <summary>Switch workspaces with two-finger swipe or scroll over the taskbar</summary>
+    </key>
+    <key name="magnify-scale" type="d">
+      <default>1.35</default>
+      <summary>Maximum icon magnification factor</summary>
+    </key>
+    <key name="bar-scale" type="d">
+      <default>1.0</default>
+      <summary>Overall bar padding scale factor</summary>
+    </key>
+    <key name="bar-offset" type="i">
+      <range min="0" max="120"/>
+      <default>8</default>
+      <summary>Distance in pixels from the screen edge (move bar up/down)</summary>
+    </key>
+    <key name="theme-mode" enum="org.gnome.shell.extensions.smooth-bar.theme-mode">
+      <default>'auto'</default>
+      <summary>Glass theme mode</summary>
+    </key>
+    <key name="glass-strength" type="d">
+      <default>0.72</default>
+      <summary>Glass tint opacity strength</summary>
+    </key>
+    <key name="glass-blur" type="b">
+      <default>true</default>
+      <summary>Use live Blur My Shell rounded glass blur when available</summary>
+    </key>
+    <key name="bms-pipeline" type="s">
+      <default>'auto'</default>
+      <summary>Blur My Shell pipeline ID ('auto' follows Blur My Shell's Dock theme)</summary>
+    </key>
+    <key name="window-animations" type="b">
+      <default>true</default>
+      <summary>Animate app windows opening and minimizing/restoring from their bar icon</summary>
+    </key>
+    <key name="show-previews" type="b">
+      <default>true</default>
+      <summary>Show live window preview cards on hover</summary>
+    </key>
+    <key name="show-apps-button" type="b">
+      <default>true</default>
+      <summary>Show the Start / All Applications mark button</summary>
+    </key>
+    <key name="hide-overview-dash" type="b">
+      <default>true</default>
+      <summary>Hide the default GNOME Overview dash</summary>
+    </key>
+    <key name="multi-monitor" type="b">
+      <default>true</default>
+      <summary>Show the bar on every monitor</summary>
+    </key>
+  </schema>
+</schemalist>
