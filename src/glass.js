@@ -115,6 +115,12 @@ class GlassSurface extends St.Widget {
         this._applyPalette();
     }
 
+    setBlurPaused(paused) {
+        if (this._destroyed || this._blurWrap.is_destroyed?.())
+            return;
+        this._blurWrap.visible = !paused;
+    }
+
     setPipelineId(pipelineId) {
         const next = pipelineId || 'pipeline_dock';
         if (next === this._pipelineId)

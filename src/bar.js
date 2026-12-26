@@ -1697,26 +1697,26 @@ export class SmoothBar {
     }
 
     _updateLensTarget(stageX, active) {
-        const localX = stageX - this._carrier.x;
         const motion = this._hoverMotion();
+        const allowLens = this._settings.get_boolean('magnify') &&
+            this._settings.get_boolean('hover-bounce') &&
+            !motion.reduced;
+        if (!allowLens) {
+            if (this._lensActive)
+                this._resetLens();
+            return;
+        }
+
+        const localX = stageX - this._carrier.x;
         this._lensXTarget = localX;
 
-        if (motion.reduced || !active || !this._pointerInside) {
+        if (!active || !this._pointerInside || this._lensK.value(nowSec()) < 0.05)
             this._lensX.set(localX);
-        } else if (this._lensK.value(nowSec()) < 0.05) {
-            this._lensX.set(localX);
-        }
 
         // Only restart _lensK spring when active state actually flips (zero allocation on rapid mouse moves!)
         if (this._lensActive !== Boolean(active)) {
             this._lensActive = Boolean(active);
-            const allowLens = this._settings.get_boolean('magnify') &&
-                this._settings.get_boolean('hover-bounce') &&
-                !motion.reduced;
-            if (allowLens)
-                this._lensK.go(active ? 1.0 : 0.0, motion.feedback(), { now: nowSec() });
-            else
-                this._lensK.set(0.0);
+            this._lensK.go(active ? 1.0 : 0.0, motion.feedback(), { now: nowSec() });
         }
         this._kickAnim();
     }
@@ -1741,7 +1741,7 @@ export class SmoothBar {
     _queueAutoHideCheck() {
         if (this._autoHideCheckId || this._destroyed)
             return;
-        this._autoHideCheckId = GLib.timeout_add(GLib.PRIORITY_DEFAULT_IDLE, 120, () => {
+        this._autoHideCheckId = GLib.timeout_add(GLib.PRIORITY_DEFAULT_IDLE, 200, () => {
             this._autoHideCheckId = 0;
             if (!this._destroyed)
                 this._updateAutoHide();
@@ -1818,7 +1818,7 @@ export class SmoothBar {
     _startPointerWatch() {
         if (this._pointerWatchId)
             return;
-        this._pointerWatchId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 80, () => {
+        this._pointerWatchId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 180, () => {
             if (this._destroyed || !this._revealed) {
                 this._pointerWatchId = 0;
                 return GLib.SOURCE_REMOVE;
@@ -1892,8 +1892,14 @@ export class SmoothBar {
                 translation_y: awayY,
                 duration,
                 mode: Clutter.AnimationMode.EASE_IN_OUT_QUAD,
+                onComplete: () => {
+                    // Pause live blur shader while bar is completely off-screen (0 GPU/CPU work while hidden!)
+                    if (!this._destroyed && this._hidden && !this._glass.is_destroyed?.())
+                        this._glass.setBlurPaused(true);
+                },
             });
         } else {
+            this._glass.setBlurPaused(false);
             this._glass.reactive = true;
             this._carrier.visible = true;
             const duration = motion.reduced ? 1 : Math.max(140, Math.round(220 / motion.k()));
@@ -1948,20 +1954,21 @@ export class SmoothBar {
         }
 
         // Zero-allocation ultra-fast exponential smoothing for cursor lens tracking
-        const curLensX = this._lensX.target;
-        const dxLens = this._lensXTarget - curLensX;
-        let lensX;
-        if (Math.abs(dxLens) > 0.35) {
-            lensX = curLensX + dxLens * 0.42;
-            this._lensX.set(lensX);
-            moving = true;
-        } else {
-            lensX = this._lensXTarget;
-            this._lensX.set(lensX);
-        }
-
         const allowLens = this._settings.get_boolean('magnify') &&
             this._settings.get_boolean('hover-bounce');
+        let lensX = this._lensXTarget;
+        if (allowLens) {
+            const curLensX = this._lensX.target;
+            const dxLens = this._lensXTarget - curLensX;
+            if (Math.abs(dxLens) > 0.35) {
+                lensX = curLensX + dxLens * 0.42;
+                this._lensX.set(lensX);
+                moving = true;
+            } else {
+                this._lensX.set(lensX);
+            }
+        }
+
         const lensK = allowLens ? this._lensK.value(now) : 0.0;
         const reach = m.slot * 2.25;
         const maxGrowth = Math.max(1.0, Math.min(1.6, this._settings.get_double('magnify-scale') || 1.35)) - 1.0;
