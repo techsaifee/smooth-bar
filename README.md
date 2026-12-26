@@ -18,20 +18,7 @@ A lightweight, floating glass taskbar/dock extension for **GNOME Shell 48–51**
 
 ## Why Smooth Bar Is Lighter & Faster
 
-Measured directly on **Fedora 45 / GNOME Shell 51.2 (Wayland)** with **Intel HD Graphics 4000 (Ivy Bridge GT2, 350–1050 MHz)**:
-
-### 1. Smooth Bar vs. Blur My Shell Live Backdrop Blur
-When Blur My Shell's continuous live backdrop shader (`pipeline_backdrop`, `static-blur = false`) runs behind a dock, every screen repaint re-executes a Dual Kawase radius-30 shader pass on the GPU. Smooth Bar ships with its own **lightweight, wallpaper-adaptive translucent glass** that needs zero live shader capture — while still letting you opt into Blur My Shell themes whenever you want!
-
-| Dock Rendering Mode | `gnome-shell` CPU (1 core) | Extra CPU Added | RAM Impact |
-|---|---:|---:|---:|
-| Baseline (Smooth Bar OFF, other extensions only) | 58.5% | — | 304 MB |
-| **Smooth Bar ON — Built-in Glass (`glass-blur = false`)** | **62.0%** | **+~3.5%** | **~0 MB (303 MB)** |
-| Smooth Bar ON — Blur My Shell Live Backdrop (`pipeline_backdrop`) | 84.8% | +~26.3% | ~0 MB (304 MB) |
-
-> **~7.5× less CPU overhead** with Smooth Bar's built-in glass compared to running Blur My Shell's live Dual Kawase backdrop shader — while keeping the exact rounded frosted-pill aesthetic, luminous rim, and soft shadow. *(Want real blur with low GPU cost? Switch Blur My Shell's Dock setting to **Static blur**!)*
-
-### 2. Smooth Bar vs. Dash to Dock
+### Smooth Bar vs. Dash to Dock
 | Metric | Smooth Bar | Dash to Dock |
 |---|---:|---:|
 | Installed disk size | **196 KB** | 1.7 MB *(~9× larger)* |
